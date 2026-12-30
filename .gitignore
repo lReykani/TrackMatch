@@ -1,0 +1,13 @@
+bin/
+obj/
+dist/
+*.user
+*.db*
+.vs/
+tools/node_modules/
+tools/__pycache__/
+TrackMatch.exe
+TrackMatch.exe.personal
+TrackMatch.exe.previous
+TrackMatch.exe.update.lock
+.trackmatch-*/

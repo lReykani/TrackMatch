@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.ico binary
+*.png binary
+*.webp binary
+*.ttf binary
+licenses/*.txt -text -whitespace
+ui/OFL.txt -text -whitespace
+README.txt -text whitespace=cr-at-eol

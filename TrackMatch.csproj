@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <ApplicationIcon>ui\app.ico</ApplicationIcon>
+    <Version>1.5.5</Version>
+    <Product>TrackMatch Community</Product>
+    <DefineConstants>$(DefineConstants);COMMUNITY</DefineConstants>
+    <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <DefaultItemExcludes>$(DefaultItemExcludes);tests/**;dist/**;tools/**</DefaultItemExcludes>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="ArtistSearch.cs;Catalog.cs;Engine.cs;Importer.cs;Models.cs;MusicProfile.cs;Program.cs;SpotifyLinks.cs;Store.cs" />
+    <Compile Include="Discovery.cs;CatalogDiscovery.cs;RelatedMusic.cs;SpotifyPlaylist.cs;Updates.cs;TasteProfile.cs;UpdateDownload.cs;Installation.cs" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4402.50" />
+    <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="10.0.16" />
+    <PackageReference Include="SQLitePCLRaw.provider.winsqlite3" Version="2.1.11" />
+    <EmbeddedResource Include="ui\app.ico;ui\app.js;ui\artists.js;ui\icons.js;ui\index.html;ui\OFL.txt;ui\Onest.ttf;ui\style.css;ui\vinyl.webp" LogicalName="ui/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="ui\discovery.js;ui\insights.js;ui\spotify.js;ui\updates.js;ui\insights.css;ui\discovery.css;ui\updates.css" LogicalName="ui/%(Filename)%(Extension)" />
+  </ItemGroup>
+  <Target Name="UseWinFormsOnly" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <Reference Remove="@(Reference)" Condition="'%(Reference.Filename)' == 'Microsoft.Web.WebView2.Wpf'" />
+    </ItemGroup>
+  </Target>
+</Project>

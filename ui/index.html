@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://coverartarchive.org https://archive.org https://*.archive.org https://*.dzcdn.net https://*.mzstatic.com; media-src https://*.dzcdn.net https://*.deezer.com https://*.itunes.apple.com https://*.mzstatic.com; frame-src https://open.spotify.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="discovery.css">
+  <link rel="stylesheet" href="insights.css">
+  <link rel="stylesheet" href="updates.css">
+  <link rel="icon" href="app.ico">
+  <title>TrackMatch</title>
+</head>
+<body>
+  <div id="workspace">
+    <aside id="sidebar"></aside>
+    <section id="updateBanner" aria-labelledby="updateTitle" hidden>
+      <div role="status">
+        <strong id="updateTitle"></strong>
+        <small id="updateCaption"></small>
+      </div>
+      <button class="link" data-action="laterUpdate">Позже</button>
+      <button class="button primary" data-action="installUpdate" aria-describedby="updateCaption">Обновить</button>
+    </section>
+    <main id="main"></main>
+  </div>
+  <footer id="player" hidden></footer>
+  <audio id="audio" preload="none"></audio>
+  <dialog id="modal"></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="icons.js"></script>
+  <script src="artists.js"></script>
+  <script src="discovery.js"></script>
+  <script src="insights.js"></script>
+  <script src="spotify.js"></script>
+  <script src="updates.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
